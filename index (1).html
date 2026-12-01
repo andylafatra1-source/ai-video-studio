@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Video Studio</title>
+<style>
+:root{--bg:#0b1020;--panel:#141c31;--line:#283451;--text:#eef3ff;--muted:#9aa8c7;--accent:#8b5cf6;--cyan:#22d3ee}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0,#1d2450 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 Arial,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 5%;border-bottom:1px solid var(--line)}
+.logo{font-size:21px;font-weight:800}.logo span{color:var(--cyan)}.tag{color:#c4b5fd;border:1px solid #55418c;padding:6px 11px;border-radius:20px;font-size:12px}
+main{max-width:1100px;margin:38px auto;padding:0 20px}.intro h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:0 0 12px}.intro p{color:var(--muted);margin:0 0 28px}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:20px}.card{background:linear-gradient(160deg,#18223b,#11182a);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 16px 40px #0003}
+h2{font-size:18px;margin:0 0 18px}label{display:block;color:#c5cde0;font-size:13px;margin:14px 0 6px}input,select,textarea{width:100%;padding:12px 13px;border-radius:10px;border:1px solid #34415f;background:#0c1426;color:var(--text);font:inherit}textarea{min-height:100px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.btn{border:0;border-radius:11px;padding:12px 17px;background:linear-gradient(90deg,var(--accent),#6366f1);color:white;font-weight:700;cursor:pointer;margin-top:16px}.btn.secondary{background:#25314e;border:1px solid #405072}.muted{color:var(--muted);font-size:13px}.result{white-space:pre-wrap;color:#dce5ff;background:#0b1325;border:1px solid #2b3959;border-radius:12px;padding:15px;min-height:150px}.notice{border-left:3px solid var(--cyan);padding:10px 12px;background:#102438;color:#c9eefa;border-radius:7px;font-size:13px;margin-top:15px}
+footer{text-align:center;color:#71809f;padding:30px 15px;font-size:12px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.row{grid-template-columns:1fr}header{padding:18px 20px}}
+</style>
+</head>
+<body>
+<header><div class="logo">✦ AI VIDEO <span>STUDIO</span></div><div class="tag">VERSION DÉMO</div></header>
+<main>
+<section class="intro"><h1>Transforme tes idées<br>en projets vidéo.</h1><p>Prépare un concept, un script et un storyboard pour tes vidéos courtes ou longues.</p></section>
+<div class="layout">
+<section class="card">
+<h2>1. Configure ton projet</h2>
+<label for="topic">Sujet de la vidéo</label><textarea id="topic" placeholder="Ex. : 5 habitudes qui empêchent les jeunes de devenir riches"></textarea>
+<div class="row"><div><label for="platform">Plateforme</label><select id="platform"><option>YouTube Shorts</option><option>TikTok</option><option>Instagram Reels</option><option>YouTube</option></select></div><div><label for="duration">Durée</label><select id="duration"><option>30 secondes</option><option>60 secondes</option><option>2 minutes</option><option>5 minutes</option></select></div></div>
+<div class="row"><div><label for="style">Style visuel</label><select id="style"><option>Cinématique</option><option>Documentaire</option><option>Motivation</option><option>Animation 3D</option><option>Éducatif</option></select></div><div><label for="language">Langue</label><select id="language"><option>Français</option><option>Malagasy</option><option>Anglais</option></select></div></div>
+<button class="btn" onclick="generate()">Générer le script et le storyboard</button>
+<div class="notice">Cette version prépare le contenu du projet. La génération réelle de vidéos, voix IA et fichiers MP4 nécessitera ensuite une API et un serveur connectés.</div>
+</section>
+<section class="card">
+<h2>2. Résultat de ton projet</h2>
+<div id="result" class="result">Ton script et ton storyboard apparaîtront ici après avoir cliqué sur « Générer ».</div>
+<button class="btn secondary" onclick="copyResult()">Copier le résultat</button>
+<button class="btn secondary" onclick="downloadResult()">Télécharger le script (.txt)</button>
+<p class="muted" id="status" aria-live="polite"></p>
+</section>
+</div>
+</main>
+<footer>AI Video Studio · Prototype web · Les fonctions IA de génération vidéo doivent être connectées séparément.</footer>
+<script>
+function generate(){
+ const topic=document.getElementById('topic').value.trim();
+ if(!topic){document.getElementById('status').textContent='Entre d’abord le sujet de ta vidéo.';return;}
+ const p=document.getElementById('platform').value,d=document.getElementById('duration').value,s=document.getElementById('style').value,l=document.getElementById('language').value;
+ const text=`PROJET AI VIDEO STUDIO\\nSujet : ${topic}\\nPlateforme : ${p}\\nDurée : ${d}\\nStyle : ${s}\\nLangue : ${l}\\n\\nACCROCHE\\n« Et si une petite habitude changeait complètement ton avenir ? »\\n\\nSCRIPT — PROPOSITION À PERSONNALISER\\nIntroduction : Aujourd’hui, découvrons ensemble : ${topic}.\\nDéveloppement : présente trois à cinq idées concrètes, avec un exemple simple pour chacune.\\nConclusion : retiens une action à appliquer dès aujourd’hui et invite les spectateurs à commenter et à s’abonner.\\n\\nSTORYBOARD\\nScène 1 — 0 à 5 s : gros plan dynamique, titre à l’écran et accroche en voix off.\\nScène 2 — 5 à 15 s : images d’illustration liées au sujet, premier point expliqué.\\nScène 3 — 15 à 25 s : deuxième et troisième points, changements de plans rapides.\\nScène 4 — fin : résumé, appel à l’action et logo de la chaîne.\\n\\nNOTE : contenu généré comme brouillon de démonstration.`;
+ document.getElementById('result').textContent=text;
+ document.getElementById('status').textContent='Brouillon créé. Tu peux le copier ou le télécharger.';
+}
+function copyResult(){const t=document.getElementById('result').textContent;navigator.clipboard?.writeText(t).then(()=>document.getElementById('status').textContent='Copié !').catch(()=>document.getElementById('status').textContent='La copie automatique n’est pas disponible dans ce navigateur.');}
+function downloadResult(){const t=document.getElementById('result').textContent;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain;charset=utf-8'}));a.download='mon-projet-video.txt';a.click();URL.revokeObjectURL(a.href);}
+</script>
+</body></html>
